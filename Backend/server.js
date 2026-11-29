@@ -20,9 +20,13 @@ connectDB();
 
 const app = express();
 
-const allowedOrigins = (process.env.FRONTEND_URLS || "http://localhost:5173,http://127.0.0.1:5173")
-    .split(",")
-    .map((origin) => origin.trim())
+const allowedOrigins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://skillbridge-frontend-qz0f.onrender.com",
+    ...(process.env.FRONTEND_URLS || "").split(","),
+]
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
     .filter(Boolean);
 
 app.use(cors({
