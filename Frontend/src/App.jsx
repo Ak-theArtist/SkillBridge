@@ -44,6 +44,8 @@ function Layout({ children }) {
 }
 
 function Landing() {
+  const { user } = useAuth();
+
   return (
     <section className="landing">
       <div className="hero-copy">
@@ -54,8 +56,17 @@ function Landing() {
           trust through faculty-backed learning.
         </p>
         <div className="hero-actions">
-          <NavLink className="button primary" to="/register">Join SkillBridge</NavLink>
-          <NavLink className="button secondary" to="/login">Sign in</NavLink>
+          {user ? (
+            <>
+              <NavLink className="button primary" to="/skills">Browse skills</NavLink>
+              <NavLink className="button secondary" to="/dashboard">Go to dashboard</NavLink>
+            </>
+          ) : (
+            <>
+              <NavLink className="button primary" to="/register">Join SkillBridge</NavLink>
+              <NavLink className="button secondary" to="/login">Sign in</NavLink>
+            </>
+          )}
         </div>
       </div>
       <div className="hero-card">
