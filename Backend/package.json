@@ -4,7 +4,8 @@
   "description": "phase 1",
   "main": "index.js",
   "scripts": {
-    "test": "start"
+    "start": "node server.js",
+    "test": "node -e \"require('./src/routes/skillRoutes'); require('./src/routes/sessionRoutes'); require('./src/routes/reviewRoutes'); require('./src/routes/profileRoutes'); console.log('Routes loaded successfully')\""
   },
   "author": "",
   "license": "ISC",
