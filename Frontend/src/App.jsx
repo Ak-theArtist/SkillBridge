@@ -19,12 +19,18 @@ function Layout({ children }) {
           <NavLink to="/skills">Browse skills</NavLink>
           {user ? (
             <>
-              <NavLink to="/dashboard">Dashboard</NavLink>
-              <NavLink to="/profile">Profile</NavLink>
-              <NavLink to="/my-skills">My skills</NavLink>
-              <NavLink to="/sessions">Sessions</NavLink>
-              {user.role === 'faculty' && (
-                <NavLink to="/faculty">Faculty</NavLink>
+              {user.role === 'faculty' ? (
+                <>
+                  <NavLink to="/faculty">Faculty dashboard</NavLink>
+                  <NavLink to="/profile">Profile</NavLink>
+                </>
+              ) : (
+                <>
+                  <NavLink to="/dashboard">Dashboard</NavLink>
+                  <NavLink to="/profile">Profile</NavLink>
+                  <NavLink to="/my-skills">My skills</NavLink>
+                  <NavLink to="/sessions">Sessions</NavLink>
+                </>
               )}
               <button className="nav-button" type="button" onClick={logout}>
                 Logout
@@ -219,6 +225,13 @@ function Dashboard() {
       <button className="button secondary" type="button" onClick={logout}>Logout</button>
     </section>
   );
+}
+
+function DashboardRoute() {
+  const { user } = useAuth();
+  return user?.role === 'faculty'
+    ? <Navigate to="/faculty" replace />
+    : <Dashboard />;
 }
 
 function ProfilePage() {
@@ -1065,7 +1078,7 @@ export default function App() {
         path="/dashboard"
         element={
           <Layout>
-            <ProtectedRoute><Dashboard /></ProtectedRoute>
+            <ProtectedRoute><DashboardRoute /></ProtectedRoute>
           </Layout>
         }
       />
